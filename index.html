@@ -1,0 +1,588 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Jogadores</title>
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            background: #202020;
+            color: #ffffff;
+            font-family: Arial, Helvetica, sans-serif;
+            min-height: 100vh;
+        }
+
+        .container {
+            width: 90%;
+            max-width: 850px;
+            margin: 0 auto;
+            padding: 45px 0;
+        }
+
+        /* CAMPOS */
+
+        .campo {
+            margin-bottom: 25px;
+        }
+
+        .campo label {
+            display: block;
+            font-size: 15px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #eeeeee;
+        }
+
+        .campo input,
+        .campo select {
+            width: 100%;
+            height: 43px;
+            padding: 0 13px;
+
+            background: #292929;
+            border: 1px solid #383838;
+            border-radius: 6px;
+
+            color: #ffffff;
+            font-size: 15px;
+            outline: none;
+        }
+
+        .campo input:focus,
+        .campo select:focus {
+            border-color: #43e879;
+        }
+
+        .campo select {
+            cursor: pointer;
+        }
+
+        /* BOTÕES */
+
+        .botoes {
+            display: flex;
+            gap: 12px;
+            margin-top: 30px;
+        }
+
+        button {
+            border: none;
+            cursor: pointer;
+            border-radius: 7px;
+            height: 40px;
+            padding: 0 18px;
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        .btn-adicionar {
+            background: #43e879;
+            color: #111111;
+        }
+
+        .btn-adicionar:hover {
+            background: #5df18e;
+        }
+
+        .btn-cancelar {
+            background: #333333;
+            color: #ffffff;
+        }
+
+        .btn-cancelar:hover {
+            background: #404040;
+        }
+
+        /* ÁREA DOS JOGADORES */
+
+        .area-jogadores {
+            margin-top: 70px;
+        }
+
+        .titulo-jogadores {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 25px;
+        }
+
+        .titulo-jogadores h2 {
+            font-size: 24px;
+            font-weight: bold;
+        }
+
+        /* TOTAL */
+
+        .total {
+            background: #43e879;
+            color: #111111;
+
+            min-width: 80px;
+            height: 35px;
+
+            padding: 0 15px;
+
+            display: flex;
+            align-items: center;
+            justify-content: center;
+
+            border-radius: 18px;
+
+            font-size: 14px;
+            font-weight: bold;
+        }
+
+        /* LISTA */
+
+        #listaJogadores {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .jogador {
+            background: #292929;
+
+            border-left: 3px solid #43e879;
+
+            border-radius: 5px;
+
+            padding: 18px 20px;
+
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .informacoes h3 {
+            font-size: 17px;
+            margin-bottom: 6px;
+        }
+
+        .informacoes p {
+            color: #aaaaaa;
+            font-size: 13px;
+        }
+
+        .vida {
+            color: #43e879;
+            font-weight: bold;
+        }
+
+        .mensagem-vazia {
+            color: #777777;
+            font-size: 14px;
+        }
+
+        /* CELULAR */
+
+        @media (max-width: 600px) {
+
+            .container {
+                width: 92%;
+                padding-top: 30px;
+            }
+
+            .botoes {
+                flex-direction: column;
+            }
+
+            button {
+                width: 100%;
+            }
+
+            .titulo-jogadores h2 {
+                font-size: 21px;
+            }
+
+            .jogador {
+                flex-direction: column;
+                align-items: flex-start;
+                gap: 12px;
+            }
+        }
+    </style>
+</head>
+
+
+<body>
+
+    <main class="container">
+
+        <!-- NOME -->
+
+        <div class="campo">
+
+            <label for="nome">
+                Nome
+            </label>
+
+            <input
+                type="text"
+                id="nome"
+                placeholder="Digite o nome"
+            >
+
+        </div>
+
+
+        <!-- NICKNAME -->
+
+        <div class="campo">
+
+            <label for="nickname">
+                Nickname
+            </label>
+
+            <input
+                type="text"
+                id="nickname"
+                placeholder="Digite o nickname"
+            >
+
+        </div>
+
+
+        <!-- PERSONAGEM -->
+
+        <div class="campo">
+
+            <label for="personagem">
+                Personagem
+            </label>
+
+            <select id="personagem">
+
+                <option value="">
+                    Selecione um personagem
+                </option>
+
+                <option value="Guerreiro">
+                    Guerreiro
+                </option>
+
+                <option value="Mago">
+                    Mago
+                </option>
+
+                <option value="Arqueiro">
+                    Arqueiro
+                </option>
+
+                <option value="Ninja">
+                    Ninja
+                </option>
+
+            </select>
+
+        </div>
+
+
+        <!-- VIDA INICIAL -->
+
+        <div class="campo">
+
+            <label for="vida">
+                Vida inicial
+            </label>
+
+            <input
+                type="number"
+                id="vida"
+                value="100"
+                min="1"
+            >
+
+        </div>
+
+
+        <!-- BOTÕES -->
+
+        <div class="botoes">
+
+            <button
+                class="btn-adicionar"
+                onclick="adicionarJogador()"
+            >
+                ＋ Adicionar jogador
+            </button>
+
+
+            <button
+                class="btn-cancelar"
+                onclick="cancelar()"
+            >
+                Cancelar edição
+            </button>
+
+        </div>
+
+
+        <!-- JOGADORES -->
+
+        <section class="area-jogadores">
+
+            <div class="titulo-jogadores">
+
+                <h2>
+                    Jogadores
+                </h2>
+
+
+                <div
+                    class="total"
+                    id="totalJogadores"
+                >
+                    Total: 0
+                </div>
+
+            </div>
+
+
+            <!-- LISTA DOS JOGADORES -->
+
+            <div id="listaJogadores">
+
+                <p
+                    class="mensagem-vazia"
+                    id="mensagemVazia"
+                >
+                    Nenhum jogador adicionado.
+                </p>
+
+            </div>
+
+        </section>
+
+    </main>
+
+
+    <script>
+
+        /* ARRAY QUE GUARDA OS JOGADORES */
+
+        let jogadores = [];
+
+
+        /* ADICIONAR JOGADOR */
+
+        function adicionarJogador() {
+
+            const nome =
+                document
+                .getElementById("nome")
+                .value
+                .trim();
+
+
+            const nickname =
+                document
+                .getElementById("nickname")
+                .value
+                .trim();
+
+
+            const personagem =
+                document
+                .getElementById("personagem")
+                .value;
+
+
+            const vida =
+                document
+                .getElementById("vida")
+                .value;
+
+
+            /* VERIFICAÇÕES */
+
+            if (nome === "") {
+
+                alert("Digite o nome do jogador.");
+
+                return;
+            }
+
+
+            if (nickname === "") {
+
+                alert("Digite o nickname.");
+
+                return;
+            }
+
+
+            if (personagem === "") {
+
+                alert("Selecione um personagem.");
+
+                return;
+            }
+
+
+            /* CRIA O JOGADOR */
+
+            const jogador = {
+
+                nome: nome,
+
+                nickname: nickname,
+
+                personagem: personagem,
+
+                vida: vida
+
+            };
+
+
+            /* ADICIONA AO ARRAY */
+
+            jogadores.push(jogador);
+
+
+            /* ATUALIZA A TELA */
+
+            atualizarTela();
+
+
+            /* LIMPA OS CAMPOS */
+
+            limparFormulario();
+
+        }
+
+
+        /* ATUALIZAR A LISTA */
+
+        function atualizarTela() {
+
+            const lista =
+                document.getElementById(
+                    "listaJogadores"
+                );
+
+
+            const total =
+                document.getElementById(
+                    "totalJogadores"
+                );
+
+
+            /* ATUALIZA O TOTAL */
+
+            total.textContent =
+                "Total: " + jogadores.length;
+
+
+            /* LIMPA A LISTA */
+
+            lista.innerHTML = "";
+
+
+            /* CASO NÃO TENHA JOGADORES */
+
+            if (jogadores.length === 0) {
+
+                lista.innerHTML = `
+                    <p class="mensagem-vazia">
+                        Nenhum jogador adicionado.
+                    </p>
+                `;
+
+                return;
+            }
+
+
+            /* MOSTRA OS JOGADORES */
+
+            jogadores.forEach(function(jogador) {
+
+                const div =
+                    document.createElement("div");
+
+
+                div.className = "jogador";
+
+
+                div.innerHTML = `
+
+                    <div class="informacoes">
+
+                        <h3>
+                            ${jogador.nome}
+                        </h3>
+
+                        <p>
+                            Nickname:
+                            ${jogador.nickname}
+                            ·
+                            ${jogador.personagem}
+                        </p>
+
+                    </div>
+
+
+                    <div class="vida">
+
+                        Vida:
+                        ${jogador.vida}
+
+                    </div>
+
+                `;
+
+
+                lista.appendChild(div);
+
+            });
+
+        }
+
+
+        /* LIMPAR FORMULÁRIO */
+
+        function limparFormulario() {
+
+            document
+                .getElementById("nome")
+                .value = "";
+
+
+            document
+                .getElementById("nickname")
+                .value = "";
+
+
+            document
+                .getElementById("personagem")
+                .value = "";
+
+
+            document
+                .getElementById("vida")
+                .value = 100;
+
+        }
+
+
+        /* CANCELAR */
+
+        function cancelar() {
+
+            limparFormulario();
+
+        }
+
+    </script>
+<script src="script.js"></script>
+</body>
+</html>

@@ -1,0 +1,222 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    background: #fff0f6;
+    color: #6b3150;
+    font-family: "Arial", sans-serif;
+    min-height: 100vh;
+}
+
+.container {
+    width: 90%;
+    max-width: 850px;
+    margin: auto;
+    padding: 45px 0;
+}
+
+/* CAMPOS */
+
+.campo {
+    margin-bottom: 25px;
+}
+
+.campo label {
+    display: block;
+    margin-bottom: 9px;
+
+    color: #9b466d;
+    font-size: 15px;
+    font-weight: bold;
+}
+
+.campo input,
+.campo select {
+    width: 100%;
+    height: 45px;
+
+    padding: 0 14px;
+
+    background: #ffffff;
+    color: #6b3150;
+
+    border: 2px solid #f6b6d2;
+    border-radius: 12px;
+
+    font-size: 15px;
+    outline: none;
+
+    box-shadow: 0 3px 8px rgba(220, 120, 160, 0.12);
+}
+
+.campo input::placeholder {
+    color: #d9a0b8;
+}
+
+.campo input:focus,
+.campo select:focus {
+    border-color: #ed78ad;
+    box-shadow: 0 0 0 3px #ffd6e7;
+}
+
+/* BOTÕES */
+
+.botoes {
+    display: flex;
+    gap: 12px;
+    margin-top: 30px;
+}
+
+button {
+    height: 42px;
+
+    padding: 0 20px;
+
+    border: none;
+    border-radius: 12px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    cursor: pointer;
+
+    transition: 0.2s;
+}
+
+.btn-adicionar {
+    background: #f48ab8;
+    color: white;
+
+    box-shadow: 0 4px 8px rgba(220, 100, 150, 0.2);
+}
+
+.btn-adicionar:hover {
+    background: #ec70a7;
+    transform: translateY(-2px);
+}
+
+.btn-cancelar {
+    background: #ffffff;
+    color: #a04d72;
+
+    border: 2px solid #f6b6d2;
+}
+
+.btn-cancelar:hover {
+    background: #ffe4ef;
+}
+
+/* ÁREA DOS JOGADORES */
+
+.area-jogadores {
+    margin-top: 70px;
+}
+
+.titulo-jogadores {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    margin-bottom: 25px;
+}
+
+.titulo-jogadores h2 {
+    color: #a74770;
+    font-size: 25px;
+}
+
+/* TOTAL */
+
+.total {
+    min-width: 85px;
+    height: 36px;
+
+    padding: 0 15px;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    background: #f48ab8;
+    color: white;
+
+    border-radius: 20px;
+
+    font-size: 14px;
+    font-weight: bold;
+
+    box-shadow: 0 3px 7px rgba(220, 100, 150, 0.2);
+}
+
+/* LISTA */
+
+#listaJogadores {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+.jogador {
+    padding: 20px;
+
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+
+    background: #ffffff;
+
+    border: 2px solid #f8c2d9;
+    border-radius: 15px;
+
+    box-shadow: 0 4px 10px rgba(220, 120, 160, 0.12);
+}
+
+.informacoes h3 {
+    margin-bottom: 6px;
+
+    color: #a74770;
+    font-size: 18px;
+}
+
+.informacoes p {
+    color: #c27b9b;
+    font-size: 13px;
+}
+
+.vida {
+    color: #ed72a8;
+    font-weight: bold;
+}
+
+.mensagem-vazia {
+    color: #c994ab;
+    font-size: 14px;
+}
+
+/* CELULAR */
+
+@media (max-width: 600px) {
+
+    .container {
+        width: 92%;
+        padding-top: 30px;
+    }
+
+    .botoes {
+        flex-direction: column;
+    }
+
+    button {
+        width: 100%;
+    }
+
+    .jogador {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+    }
+}
